@@ -1,0 +1,203 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mongodb"
+  url      = env("MONGODB_URI")
+}
+
+enum Status {
+  DRAFT
+  PUBLISHED
+}
+
+enum ContactStatus {
+  NEW
+  IN_PROGRESS
+  RESOLVED
+  SPAM
+  ARCHIVED
+}
+
+enum EventName {
+  QUOTE_CLICK
+  QUOTE_SUBMIT
+  WHATSAPP_CLICK
+  EMAIL_CLICK
+  DEMO_CLICK
+  DEMO_REQUEST
+}
+
+model Admin {
+  id           String   @id @default(auto()) @map("_id") @db.ObjectId
+  name         String
+  email        String   @unique
+  passwordHash String
+  role         String   @default("ADMIN")
+  tokenVersion Int      @default(0)
+  resetTokenHash    String?
+  resetTokenExpires DateTime?
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+  blogs        Blog[]
+}
+
+model Service {
+  id               String   @id @default(auto()) @map("_id") @db.ObjectId
+  title            String
+  slug             String   @unique
+  shortDescription String
+  description      String
+  intro            String?
+  icon             String?
+  imageUrl         String?
+  features         String[]
+  isActive         Boolean  @default(true)
+  sortOrder        Int      @default(0)
+  tone             String   @default("cyan")
+  serviceGroup     String   @default("DEVELOPMENT")
+  forWho           String[]
+  deliverables     String[]
+  included         String[]
+  notIncluded      String[]
+  tools            String[]
+  seoTitle         String?
+  seoDescription   String?
+  showOnHome       Boolean  @default(false)
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+  contacts         Contact[]
+}
+
+model Project {
+  id               String   @id @default(auto()) @map("_id") @db.ObjectId
+  title            String
+  slug             String   @unique
+  shortDescription String
+  fullDescription  String
+  category         String   @default("OTHER")
+  categoryLabel    String?
+  isFeatured       Boolean  @default(false)
+  status           Status   @default(DRAFT)
+  subtitle         String   @default("")
+  summary          String?
+  challenge        String?
+  solution         String?
+  features         String[]
+  role             String?
+  outcome          String?
+  gallery          String[]
+  tags             String[]
+  icon             String   @default("globe")
+  tone             String   @default("cyan")
+  stage            String   @default("LIVE")
+  workType         String?
+  imageAlt         String?
+  thumbnailUrl     String?
+  liveUrl          String?
+  githubUrl        String?
+  serviceSlug      String?
+  videoUrl         String?
+  seoTitle         String?
+  seoDescription   String?
+  completedAt      DateTime?
+  publishedAt      DateTime?
+  sortOrder        Int      @default(0)
+  technologies     String[]
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+}
+
+model Blog {
+  id                String   @id @default(auto()) @map("_id") @db.ObjectId
+  title             String
+  slug              String   @unique
+  excerpt           String
+  content           String
+  category          String
+  tags              String[]
+  featuredImageUrl  String?
+  featuredImageAlt  String?
+  readingTimeMinutes Int     @default(1)
+  status            Status   @default(DRAFT)
+  publishedAt       DateTime?
+  seoTitle          String?
+  seoDescription    String?
+  authorId          String?  @db.ObjectId
+  author            Admin?   @relation(fields: [authorId], references: [id])
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+}
+
+model Testimonial {
+  id             String   @id @default(auto()) @map("_id") @db.ObjectId
+  clientName     String
+  companyName    String?
+  role           String?
+  clientImageUrl String?
+  message        String
+  rating         Int      @default(5)
+  isApproved     Boolean  @default(false)
+  sortOrder      Int      @default(0)
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+}
+
+model Contact {
+  id         String        @id @default(auto()) @map("_id") @db.ObjectId
+  name       String
+  email      String
+  phone      String?
+  subject    String
+  message    String
+  status     ContactStatus @default(NEW)
+  adminNotes String?
+  serviceId  String?       @db.ObjectId
+  service    Service?      @relation(fields: [serviceId], references: [id])
+  createdAt  DateTime      @default(now())
+  updatedAt  DateTime      @updatedAt
+
+  @@index([email, createdAt])
+}
+
+model Subscriber {
+  id              String    @id @default(auto()) @map("_id") @db.ObjectId
+  email           String    @unique
+  source          String    @default("website")
+  consentAt       DateTime  @default(now())
+  unsubscribedAt  DateTime?
+  unsubscribeToken String   @unique
+  createdAt       DateTime  @default(now())
+}
+
+model ConversionEvent {
+  id        String    @id @default(auto()) @map("_id") @db.ObjectId
+  event     EventName
+  page      String
+  detail    String?
+  createdAt DateTime  @default(now())
+}
+
+model Settings {
+  id            String   @id @default(auto()) @map("_id") @db.ObjectId
+  key           String   @unique @default("main")
+  companyName   String   @default("Systivora Systems")
+  tagline       String?
+  logoUrl       String?
+  contactEmail  String?
+  phone         String?
+  whatsapp      String?
+  address       String?
+  reach         String?
+  reachNote     String?
+  businessHours String?
+  homeIntro     String?
+  socialLinks   Json?
+  stats         Json?
+  metaTitle     String?
+  metaDescription String?
+  metaKeywords  String?
+  ogImageUrl    String?
+  updatedAt     DateTime @updatedAt
+}

@@ -1,0 +1,10 @@
+{
+  "name": "systivora-backend",
+  "private": true,
+  "type": "module",
+  "description": "Server-side code (API client, server functions, HTTP policy, DB config). Dependencies are shared with ../frontend through the root npm workspace.",
+  "dependencies": {
+    "@tanstack/react-start": "1.168.60",
+    "zod": "4.6.7"
+  }
+}

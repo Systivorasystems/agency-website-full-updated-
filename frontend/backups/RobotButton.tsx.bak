@@ -1,0 +1,54 @@
+﻿import { X } from "lucide-react";
+
+type RobotButtonProps = { open: boolean; onClick: () => void };
+
+export function RobotButton({ open, onClick }: RobotButtonProps) {
+  return (
+    <>
+      <style>{`
+        @keyframes systi-float { 0%,100% { transform: translateY(0) } 50% { transform: translateY(-6px) } }
+        @keyframes systi-blink { 0%,92%,100% { transform: scaleY(1) } 96% { transform: scaleY(0.1) } }
+        .systi-float { animation: systi-float 3s ease-in-out infinite; }
+        .systi-eye { transform-box: fill-box; transform-origin: center; animation: systi-blink 4s infinite; }
+        @media (prefers-reduced-motion: reduce) { .systi-float, .systi-eye { animation: none; } }
+      `}</style>
+      <button
+        type="button"
+        onClick={onClick}
+        aria-label={open ? "Close AI chat" : "Open AI chat"}
+        aria-expanded={open}
+        className="theme-dark fixed bottom-3 right-3 z-[80] grid place-items-center focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring sm:right-6"
+      >
+        {open ? (
+          <span className="grid size-14 place-items-center rounded-full bg-gradient-button text-primary-foreground shadow-glow">
+            <X className="size-6" aria-hidden="true" />
+          </span>
+        ) : (
+          <svg
+            viewBox="0 0 80 92"
+            className="systi-float w-14 drop-shadow-[0_6px_14px_rgba(20,184,166,0.45)] transition-transform hover:scale-105 sm:w-20"
+            aria-hidden="true"
+          >
+            <defs>
+              <linearGradient id="systiHead" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stopColor="#2dd4bf" />
+                <stop offset="1" stopColor="#0f766e" />
+              </linearGradient>
+            </defs>
+            <line x1="40" y1="4" x2="40" y2="14" stroke="#5eead4" strokeWidth="3" strokeLinecap="round" />
+            <circle cx="40" cy="5" r="4" fill="#99f6e4" />
+            <rect x="4" y="34" width="8" height="18" rx="4" fill="#0f766e" />
+            <rect x="68" y="34" width="8" height="18" rx="4" fill="#0f766e" />
+            <rect x="10" y="14" width="60" height="50" rx="18" fill="url(#systiHead)" />
+            <rect x="18" y="24" width="44" height="30" rx="12" fill="#06121f" />
+            <ellipse className="systi-eye" cx="32" cy="38" rx="5" ry="6" fill="#5eead4" />
+            <ellipse className="systi-eye" cx="48" cy="38" rx="5" ry="6" fill="#5eead4" />
+            <path d="M33 48 Q40 53 47 48" stroke="#5eead4" strokeWidth="2.5" fill="none" strokeLinecap="round" />
+            <rect x="24" y="66" width="32" height="20" rx="9" fill="url(#systiHead)" />
+            <circle cx="40" cy="76" r="3.5" fill="#99f6e4" />
+          </svg>
+        )}
+      </button>
+    </>
+  );
+}

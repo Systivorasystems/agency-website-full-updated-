@@ -1,0 +1,75 @@
+import type { ComponentType, CSSProperties } from "react";
+import {
+  Code2,
+  Clapperboard,
+  LayoutTemplate,
+  MonitorSmartphone,
+  PenTool,
+  Search,
+  Server,
+  ShoppingCart,
+} from "lucide-react";
+import { SiWordpress } from "react-icons/si";
+import { masterStack, type Tech } from "@/lib/tech";
+import { Reveal, ToneIcon, toneStyle } from "./motion";
+
+const serviceIcon: Record<string, ComponentType<{ className?: string }>> = {
+  "Web Development": Code2,
+  "Software Development": MonitorSmartphone,
+  "E-Commerce Solutions": ShoppingCart,
+  "WordPress Development": SiWordpress,
+  "UI/UX Design": LayoutTemplate,
+  "Graphic Design": PenTool,
+  "Video Editing": Clapperboard,
+  "SEO Optimization": Search,
+  "Website Maintenance & Cloud": Server,
+};
+
+function brand(t: Tech): CSSProperties {
+  return { "--tone": t.color } as CSSProperties;
+}
+
+/** The core tools behind each service: a short, honest list rather than a logo wall. */
+export function MasterTechStack() {
+  return (
+    <div className="flex flex-col gap-6">
+      <ul className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+        {masterStack.map((g, gi) => {
+          const Icon = serviceIcon[g.service] ?? Code2;
+          return (
+            <Reveal as="li" key={g.service} delay={(gi % 3) * 90}>
+              <article
+                style={toneStyle(g.tone)}
+                className="glass card-pop group relative flex h-full flex-col overflow-hidden rounded-3xl p-5"
+              >
+                <div className="relative flex items-center gap-3">
+                  <ToneIcon icon={Icon} tone={g.tone} />
+                  <div>
+                    <h3 className="font-semibold leading-tight">{g.service}</h3>
+                    <p className="text-xs text-muted-foreground">Core tools</p>
+                  </div>
+                </div>
+                <ul className="relative mt-4 flex flex-wrap gap-2">
+                  {g.items.map((t) => (
+                    <li key={t.name}>
+                      <span
+                        style={brand(t)}
+                        className="group/chip inline-flex items-center gap-1.5 rounded-xl border border-border/70 bg-background/40 px-2.5 py-1.5 text-xs font-medium transition-all duration-300 hover:-translate-y-1 hover:border-[color:var(--tone)] hover:bg-background/70 hover:shadow-[0_8px_20px_-8px_var(--tone)]"
+                      >
+                        <t.icon
+                          className="size-4 transition-transform duration-500 group-hover/chip:rotate-[360deg] group-hover/chip:scale-125"
+                          style={{ color: t.color }}
+                        />
+                        {t.name}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              </article>
+            </Reveal>
+          );
+        })}
+      </ul>
+    </div>
+  );
+}

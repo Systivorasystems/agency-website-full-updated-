@@ -1,0 +1,30 @@
+/**
+ * Full-width background video for the Hero section.
+ * Parent must be `relative overflow-hidden`. Put your hero content in a
+ * sibling with `relative z-10` so it sits above the video + overlay.
+ */
+export function HeroVideo() {
+  return (
+    <div className="absolute inset-0 -z-0 overflow-hidden" aria-hidden="true">
+      <video
+        className="absolute inset-0 h-full w-full object-cover"
+        src="/videos/hero-bg.mp4"
+        poster="/videos/hero-poster.jpg"
+        autoPlay
+        muted
+        loop
+        playsInline
+        preload="auto"
+        disablePictureInPicture
+      />
+      {/* dark overlay so text stays readable */}
+      <div className="absolute inset-0 bg-[#050816]/45" />
+      {/* left-to-right fade (text side darker, like the reference) */}
+      <div className="absolute inset-0 bg-gradient-to-r from-[#050816]/90 via-[#050816]/40 to-transparent" />
+      {/* bottom fade into next section */}
+      <div className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-[#050816] to-transparent" />
+    </div>
+  );
+}
+
+export default HeroVideo;
