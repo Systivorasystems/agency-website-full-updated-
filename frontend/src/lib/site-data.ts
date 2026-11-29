@@ -63,8 +63,8 @@ export const defaultContact: ContactSettings = {
 export const defaultSocial: SocialSettings = {
   linkedin: "https://www.linkedin.com/company/systivora-systems/",
   github: "https://github.com/Systivorasystems",
-  instagram: "https://www.instagram.com/systivora_systems?psln=Z3J2NXFwaWl1cXBk",
-  facebook: "https://www.facebook.com/share/1GnoSk1LUK/",
+  instagram: "https://www.instagram.com/systivora_systems",
+  facebook: "https://www.facebook.com/share/1Db6vKQNgg/",
 };
 /** Google title/description for the home page and the site-wide default (admin → Settings overrides them). */
 export const defaultSeo: SeoSettings = {
