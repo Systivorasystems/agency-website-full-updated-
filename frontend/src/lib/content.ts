@@ -38,6 +38,19 @@ type Icon = ComponentType<{ className?: string }>;
 /* ---------- Projects ---------- */
 export const PROJECT_CATEGORIES = ["Web Apps", "E-Commerce", "Dashboards", "Websites"] as const;
 export type ProjectCategory = (typeof PROJECT_CATEGORIES)[number];
+/** Category choices shown in the admin form for each service module. */
+export const CATEGORIES_BY_SERVICE: Record<string, string[]> = {
+  "web-development": ["Web Apps", "Dashboards", "Websites"],
+  "e-commerce": ["Online Stores", "Marketplaces"],
+  "software-development": ["Web Apps", "Dashboards", "Desktop Software"],
+  "app-development": ["Mobile Apps", "Cross-Platform Apps"],
+  "website-maintenance": ["Maintenance", "Performance Fixes"],
+  "ui-ux-design": ["Mobile App Design", "Web Design", "Dashboards"],
+  "graphic-design": ["Logos", "Branding", "Social Media", "Print"],
+  "video-editing": ["Reels", "Promo Videos", "YouTube"],
+  "wordpress-development": ["Business Sites", "Blogs"],
+  "seo-optimization": ["SEO Audits", "Content & Ranking"],
+};
 /** Backend project type, used for the main portfolio filters. */
 export type ProjectKind = "web_development" | "ecommerce" | "wordpress" | "ui_ux_design";
 const KIND_BY_ENUM: Record<string, ProjectKind> = {

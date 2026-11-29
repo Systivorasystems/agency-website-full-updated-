@@ -21,6 +21,7 @@ import {
 import {
   projectIcons,
   TONES,
+  CATEGORIES_BY_SERVICE,
   PROJECT_CATEGORIES,
   safeUrl,
   readingMinutes,
@@ -573,7 +574,7 @@ export function ContentManager({ kind }: { kind: Kind }) {
                           ))}
                         </select>
                       </Field>
-                      {choose("category", "Category", PROJECT_CATEGORIES)}
+                      {choose("category", "Category", (() => { const list: readonly string[] = CATEGORIES_BY_SERVICE[String(draft["service_slug"] ?? "")] ?? PROJECT_CATEGORIES; const cur = String(draft["category"] ?? ""); return cur && !list.includes(cur) ? [cur, ...list] : list; })())}
                       {choose("status", "Status", [
                         "completed",
                         "in_progress",
