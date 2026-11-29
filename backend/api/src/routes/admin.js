@@ -482,6 +482,8 @@ const settingsSchema = z.object({
   metaDescription: nullableText(400),
   metaKeywords: nullableText(400),
   ogImageUrl: nullableUrl(),
+  homeImageUrl: nullableUrl(),
+  aboutImageUrl: nullableUrl(),
 });
 
 adminRouter.get(

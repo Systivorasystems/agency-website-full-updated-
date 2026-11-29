@@ -130,6 +130,8 @@ export const settingsOut = (s) => ({
   metaDescription: s?.metaDescription ?? null,
   metaKeywords: s?.metaKeywords ?? null,
   ogImageUrl: s?.ogImageUrl ?? null,
+  homeImageUrl: s?.homeImageUrl ?? null,
+  aboutImageUrl: s?.aboutImageUrl ?? null,
 });
 
 export const contactOut = (c, { detail = false } = {}) => ({

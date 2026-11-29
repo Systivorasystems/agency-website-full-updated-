@@ -199,5 +199,7 @@ model Settings {
   metaDescription String?
   metaKeywords  String?
   ogImageUrl    String?
+  homeImageUrl  String?
+  aboutImageUrl String?
   updatedAt     DateTime @updatedAt
 }

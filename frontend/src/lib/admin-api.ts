@@ -499,6 +499,8 @@ type ApiSettings = {
   stats: Record<string, string> | null;
   metaTitle: string | null;
   metaDescription: string | null;
+  homeImageUrl: string | null;
+  aboutImageUrl: string | null;
 };
 
 export type SettingsValues = {
@@ -506,6 +508,7 @@ export type SettingsValues = {
   social: Record<string, string>;
   home: Record<string, string>;
   seo: Record<string, string>;
+  images: Record<string, string>;
   stats: Record<string, string>;
 };
 
@@ -525,6 +528,7 @@ export async function getSettingsValues(): Promise<SettingsValues> {
       ["linkedin", "github", "instagram", "facebook"].map((k) => [k, social[k] ?? ""]),
     ),
     home: { tagline: s.tagline ?? "", intro: s.homeIntro ?? "" },
+    images: { home: s.homeImageUrl ?? "", about: s.aboutImageUrl ?? "" },
     seo: { title: s.metaTitle ?? "", description: s.metaDescription ?? "" },
     stats: Object.fromEntries(
       ["projects", "clients", "years", "technologies", "support", "replyTime"].map((k) => [
@@ -567,6 +571,17 @@ export async function saveSettingsKey(
 
 export async function saveCompanyStats(stats: Record<string, string>) {
   return adminRequest("/admin/settings", { method: "PUT", body: { stats } });
+}
+
+/** Home and About page pictures; an empty value removes the picture so the built-in one shows again. */
+export async function saveSettingsImages(images: Record<string, string>) {
+  return adminRequest("/admin/settings", {
+    method: "PUT",
+    body: {
+      homeImageUrl: (images.home ?? "").trim() || null,
+      aboutImageUrl: (images.about ?? "").trim() || null,
+    },
+  });
 }
 
 /* ---------- Contacts (enquiries) ---------- */

@@ -2,10 +2,10 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { useEffect, useState } from "react";
 import { z } from "zod";
-import { getSettingsValues, saveCompanyStats } from "@/lib/admin-api";
+import { getSettingsValues, saveCompanyStats, saveSettingsImages } from "@/lib/admin-api";
 import { changePassword } from "@/lib/backend";
 import { adminHead, useAdminMutation } from "@/hooks/use-admin";
-import { Page, Loading, Failure, Field } from "@/components/admin/shared";
+import { Page, Loading, Failure, Field, Upload } from "@/components/admin/shared";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { SettingsForm, type FieldSpec } from "@/components/admin/settings-forms";
@@ -50,6 +50,7 @@ export const Route = createFileRoute("/_authenticated/admin/settings")({
 const keys = ["projects", "clients", "years", "technologies", "support", "replyTime"] as const;
 function Settings() {
   const [stats, setStats] = useState<Record<string, string>>({});
+  const [images, setImages] = useState<Record<string, string>>({});
   const [current, setCurrent] = useState("");
   const [password, setPassword] = useState("");
   const [confirm, setConfirm] = useState("");
@@ -57,10 +58,16 @@ function Settings() {
   const site = useQuery({ queryKey: ["admin", "site-settings"], queryFn: getSettingsValues });
   const initial = site.data ?? null;
   useEffect(() => {
-    if (site.data) setStats(site.data.stats);
+    if (site.data) {
+      setStats(site.data.stats);
+      setImages(site.data.images);
+    }
   }, [site.data]);
   const save = useAdminMutation(async () => {
     await saveCompanyStats(stats);
+  });
+  const saveImages = useAdminMutation(async () => {
+    await saveSettingsImages(images);
   });
   const change = useAdminMutation(async () => {
     await changePassword(current, password);
@@ -112,6 +119,40 @@ function Settings() {
             initial={initial.seo}
           />
         </>
+      )}
+      {initial && (
+        <form
+          className="space-y-5 rounded-xl border border-border bg-card p-6"
+          onSubmit={(e) => {
+            e.preventDefault();
+            saveImages.mutate(undefined);
+          }}
+        >
+          <div>
+            <h2 className="text-xl font-semibold">Website images</h2>
+            <p className="mt-1 text-sm text-muted-foreground">
+              Pictures for the Home and About pages. Leave one empty to keep the built-in picture.
+              JPEG, PNG, WebP or AVIF, up to 4 MB.
+            </p>
+          </div>
+          <div className="grid gap-6 sm:grid-cols-2">
+            <Upload
+              folder="site"
+              label="Home page: About section picture"
+              value={images.home ?? ""}
+              onChange={(url) => setImages((prev) => ({ ...prev, home: url }))}
+            />
+            <Upload
+              folder="site"
+              label="About page: large team picture"
+              value={images.about ?? ""}
+              onChange={(url) => setImages((prev) => ({ ...prev, about: url }))}
+            />
+          </div>
+          <Button disabled={saveImages.isPending}>
+            {saveImages.isPending ? "Saving..." : "Save website images"}
+          </Button>
+        </form>
       )}
       {initial && (
         <form
