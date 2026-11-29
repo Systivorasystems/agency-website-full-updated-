@@ -1,4 +1,4 @@
-import { OfficeScene } from "@/components/site/OfficeScene";
+﻿import { OfficeScene } from "@/components/site/OfficeScene";
 import { pageHead } from "@/lib/seo";
 import { createFileRoute } from "@tanstack/react-router";
 import {
@@ -66,23 +66,23 @@ const pillars: { title: string; icon: typeof Rocket; tone: Tone; text: string }[
 ];
 
 /** Each founder's own profiles: GitHub, LinkedIn and WhatsApp only. */
-function founderLinks(github: string, linkedin: string, whatsapp: string) {
-  return [
-    { label: "GitHub", icon: SiGithub, href: github, tone: "violet" as Tone },
-    { label: "LinkedIn", icon: FaLinkedinIn, href: linkedin, tone: "blue" as Tone },
-    {
-      label: "WhatsApp",
-      icon: FaWhatsapp,
-      href: `https://wa.me/${whatsapp}`,
-      tone: "emerald" as Tone,
-    },
-  ];
+function founderLinks(github: string | null, linkedin: string | null, whatsapp: string) {
+  const links: { label: string; icon: typeof SiGithub; href: string; tone: Tone }[] = [];
+  if (github) links.push({ label: "GitHub", icon: SiGithub, href: github, tone: "violet" });
+  if (linkedin) links.push({ label: "LinkedIn", icon: FaLinkedinIn, href: linkedin, tone: "blue" });
+  links.push({
+    label: "WhatsApp",
+    icon: FaWhatsapp,
+    href: `https://wa.me/${whatsapp}`,
+    tone: "emerald",
+  });
+  return links;
 }
 
 const founders = [
   {
     name: "Anosha Ansari",
-    role: "Co-Founder",
+    role: "Founder",
     photo: "/images/founder-anosha.webp",
     tone: "magenta" as Tone,
     bio: "A creative mind with a passion for technology, design and innovation. Anosha brings fresh ideas, strong leadership and a commitment to building excellence at Systivora Systems.",
@@ -93,8 +93,16 @@ const founders = [
     ),
   },
   {
+    name: "Mubashir Ansari",
+    role: "Co-Founder",
+    photo: "/images/founder-mubashir.webp",
+    tone: "cyan" as Tone,
+    bio: "A dedicated WordPress developer who builds fast, secure and easy-to-manage websites. Mubashir turns client requirements into polished custom themes, plugins and WooCommerce stores that businesses can run with confidence.",
+    links: founderLinks(null, null, "923702914891"),
+  },
+  {
     name: "Umair Nasim",
-    role: "Founder",
+    role: "Co-Founder",
     photo: "/images/founder-umair.webp",
     tone: "blue" as Tone,
     bio: "A skilled developer and tech enthusiast, Umair leads the technical direction of Systivora Systems, turning ideas into impactful digital solutions for clients worldwide.",
@@ -158,13 +166,13 @@ function About() {
               Meet the People <span className="text-gradient">Behind Your Project</span>
             </h2>
           </div>
-          <div className="relative mt-8 grid gap-6 md:grid-cols-2">
+          <div className="relative mt-8 grid gap-6 lg:grid-cols-3">
             {founders.map((f) => (
               <article
                 key={f.name}
-                className="grid overflow-hidden rounded-3xl border border-border bg-white/[0.04] sm:grid-cols-[1fr_11rem]"
+                className="grid overflow-hidden rounded-3xl border border-border bg-white/[0.04] sm:grid-cols-[1fr_11rem] lg:flex lg:flex-col"
               >
-                <div className="flex flex-col justify-center p-6">
+                <div className="flex flex-col justify-center p-6 lg:flex-1">
                   <span className="text-sm font-semibold text-primary">{f.role}</span>
                   <h3 className="mt-1 text-2xl font-bold">{f.name}</h3>
                   <p className="mt-3 text-sm text-muted-foreground">{f.bio}</p>
@@ -183,7 +191,7 @@ function About() {
                     ))}
                   </div>
                 </div>
-                <div className="relative order-first min-h-72 sm:order-none sm:min-h-48">
+                <div className="relative order-first min-h-72 sm:order-none sm:min-h-48 lg:order-first lg:aspect-[4/5] lg:min-h-0 lg:shrink-0">
                   <span
                     aria-hidden
                     className="absolute inset-0 bg-[radial-gradient(circle_at_50%_70%,rgb(46_230_211/30%),transparent_70%)]"
@@ -213,8 +221,8 @@ function About() {
               Who <span className="text-gradient">We</span> Are
             </h2>
             <p className="mt-4 text-muted-foreground">
-              Systivora Systems is a remote-first digital agency led by its two founders. We help
-              businesses plan, design and build websites, online stores and custom software — and we
+              Systivora Systems is a remote-first digital agency led by its founder and two co-founders. We help
+              businesses plan, design and build websites, online stores and custom software â€” and we
               stay involved after launch.
             </p>
             <p className="mt-3 text-muted-foreground">
