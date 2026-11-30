@@ -9,6 +9,8 @@ const SLIDES = [
 
 // Each slide stays for 4 seconds (the video is cut at 4s, before it ends).
 const SLIDE_MS = 4000;
+// Mobile focal point per slide (video, photo 1, photo 2); centred on desktop.
+const SLIDE_POS = ["object-[100%_center] md:object-center", "object-[60%_center] md:object-center", "object-[60%_center] md:object-center"];
 
 export function HeroVideo(_props: { className?: string; [key: string]: unknown }) {
   const [active, setActive] = useState(0);
@@ -42,8 +44,8 @@ export function HeroVideo(_props: { className?: string; [key: string]: unknown }
     }
   }, [active, reduceMotion]);
 
-  const fade = (on: boolean) =>
-    `absolute inset-0 h-full w-full object-cover transition-opacity duration-1000 ease-in-out ${
+  const fade = (on: boolean, i: number) =>
+    `absolute inset-0 h-full w-full object-cover ${SLIDE_POS[i]} transition-opacity duration-1000 ease-in-out ${
       on ? "opacity-100" : "opacity-0"
     }`;
 
@@ -54,7 +56,7 @@ export function HeroVideo(_props: { className?: string; [key: string]: unknown }
           <video
             key={s.src}
             ref={videoRef}
-            className={fade(active === i)}
+            className={fade(active === i, i)}
             src={s.src}
             poster={s.poster}
             muted
@@ -65,7 +67,7 @@ export function HeroVideo(_props: { className?: string; [key: string]: unknown }
         ) : (
           <img
             key={s.src}
-            className={fade(active === i)}
+            className={fade(active === i, i)}
             src={s.src}
             alt=""
             decoding="async"
