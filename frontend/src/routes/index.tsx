@@ -1,4 +1,4 @@
-﻿import { HeroVideo } from "@/components/site/HeroVideo";
+import { HeroVideo } from "@/components/site/HeroVideo";
 import { OfficeScene } from "@/components/site/OfficeScene";
 import { pageHead, SITE_ORIGIN, jsonLd } from "@/lib/seo";
 import type { ComponentType, ReactNode } from "react";
@@ -319,7 +319,7 @@ function AboutRow() {
         </p>
         <Button asChild variant="hero" size="lg" className="mt-6 shine relative overflow-hidden">
           <Link to="/about">
-            Learn More <ArrowRight />
+            Learn More <span className="sr-only">about Systivora Systems</span> <ArrowRight />
           </Link>
         </Button>
       </Reveal>
