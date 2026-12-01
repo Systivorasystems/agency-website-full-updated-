@@ -10,7 +10,7 @@ const SLIDES = [
 // Each slide stays for 4 seconds (the video is cut at 4s, before it ends).
 const SLIDE_MS = 4000;
 // Mobile focal point per slide (video, photo 1, photo 2); centred on desktop.
-const SLIDE_POS = ["object-[100%_center] md:object-center", "object-[60%_center] md:object-center", "object-[60%_center] md:object-center"];
+const SLIDE_POS = ["object-[100%_center] md:object-center", "object-[60%_center] md:object-center", "object-[85%_center] md:object-center"];
 
 export function HeroVideo(_props: { className?: string; [key: string]: unknown }) {
   const [active, setActive] = useState(0);
