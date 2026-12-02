@@ -1,4 +1,4 @@
-﻿import { OfficeScene } from "@/components/site/OfficeScene";
+import { OfficeScene } from "@/components/site/OfficeScene";
 import { pageHead } from "@/lib/seo";
 import { createFileRoute } from "@tanstack/react-router";
 import {
@@ -94,10 +94,10 @@ const founders = [
   },
   {
     name: "Mubashir Ansari",
-    role: "Co-Founder",
+    role: "Project Manager",
     photo: "/images/founder-mubashir.webp",
     tone: "cyan" as Tone,
-    bio: "A dedicated WordPress developer who builds fast, secure and easy-to-manage websites. Mubashir turns client requirements into polished custom themes, plugins and WooCommerce stores that businesses can run with confidence.",
+    bio: "Mubashir coordinates projects from first brief to final delivery, keeping clients informed and every deadline on track at Systivora Systems.",
     links: founderLinks(null, null, "923702914891"),
   },
   {
@@ -172,7 +172,7 @@ function About() {
                 key={f.name}
                 className="grid overflow-hidden rounded-3xl border border-border bg-white/[0.04] sm:grid-cols-[1fr_11rem] lg:flex lg:flex-col"
               >
-                <div className="flex flex-col justify-center p-6 lg:flex-1">
+                <div className="flex flex-col justify-center p-6 lg:flex-1 lg:justify-start">
                   <span className="text-sm font-semibold text-primary">{f.role}</span>
                   <h3 className="mt-1 text-2xl font-bold">{f.name}</h3>
                   <p className="mt-3 text-sm text-muted-foreground">{f.bio}</p>
