@@ -72,7 +72,7 @@ export const Route = createFileRoute("/")({
             description: seo.description,
             email: contact.email,
             telephone: contact.phone.replace(/[^\d+]/g, ""),
-            areaServed: "Worldwide", employee: [{ "@type": "Person", name: "Mubashir Ansari", jobTitle: "Project Manager" }], founder: [{ "@type": "Person", name: "Anosha Ansari", jobTitle: "Founder", sameAs: ["https://www.linkedin.com/in/anosha-ansari908", "https://github.com/codes0090"] }, { "@type": "Person", name: "Umair Nasim", jobTitle: "Co-Founder", sameAs: ["https://www.linkedin.com/in/muhammad-umair-510a16172", "https://github.com/umairnaseem123"] }],
+            areaServed: "Worldwide", employee: [{ "@type": "Person", name: "Mubashir Ansari", jobTitle: "Project Manager" }], founder: [{ "@type": "Person", name: "Anosha Ansari", jobTitle: "Founder", sameAs: ["https://www.linkedin.com/in/anosha-ansari908", "https://github.com/codes0090"] }, { "@type": "Person", name: "Muhammad Umair Nasim", jobTitle: "Co-Founder", sameAs: ["https://www.linkedin.com/in/muhammad-umair-510a16172", "https://github.com/umairnaseem123"] }],
             sameAs: buildSocialLinks(social, "").map((l) => l.href),
             ...(serviceNames.length
               ? {

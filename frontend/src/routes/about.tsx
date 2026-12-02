@@ -101,7 +101,7 @@ const founders = [
     links: founderLinks(null, null, "923702914891"),
   },
   {
-    name: "Umair Nasim",
+    name: "Muhammad Umair Nasim",
     role: "Co-Founder",
     photo: "/images/founder-umair.webp",
     tone: "blue" as Tone,
