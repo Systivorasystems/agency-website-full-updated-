@@ -1,4 +1,20 @@
 import { SITE_ORIGIN } from "./site-config";
+
+const API_ORIGIN = "https://thorough-mediumblue-mole-36.hostingersite.com";
+
+const CSP_REPORT_ONLY = [
+  "default-src 'self'",
+  "script-src 'self' 'unsafe-inline'",
+  "style-src 'self' 'unsafe-inline'",
+  `img-src 'self' data: blob: ${API_ORIGIN}`,
+  `media-src 'self' blob: ${API_ORIGIN}`,
+  `connect-src 'self' ${API_ORIGIN}`,
+  "font-src 'self' data:",
+  "object-src 'none'",
+  "base-uri 'self'",
+  "form-action 'self'",
+  "frame-ancestors 'self'",
+].join("; ");
 export function canonicalRedirect(requestUrl: string): string | null {
   const url = new URL(requestUrl);
   if (!["systivorasystems.com", "www.systivorasystems.com"].includes(url.hostname)) return null;
@@ -14,6 +30,7 @@ export function secureResponse(response: Response, requestUrl: string): Response
   headers.set("Referrer-Policy", "strict-origin-when-cross-origin");
   headers.set("X-Frame-Options", "SAMEORIGIN");
   headers.set("Permissions-Policy", "camera=(), microphone=(), geolocation=()");
+  headers.set("Content-Security-Policy-Report-Only", CSP_REPORT_ONLY);
   const url = new URL(requestUrl);
   if (url.protocol === "https:" && url.hostname === "systivorasystems.com")
     headers.set("Strict-Transport-Security", "max-age=31536000");
