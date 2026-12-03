@@ -7,7 +7,7 @@ import { asyncHandler, HttpError, ok, parse } from "../lib/http.js";
 
 export const chatRouter = Router();
 
-const limiter = rateLimit({
+const minuteLimiter = rateLimit({
   windowMs: 60 * 1000,
   limit: 15,
   standardHeaders: true,
@@ -15,6 +15,17 @@ const limiter = rateLimit({
   handler: (_req, res) =>
     res.status(429).json({ success: false, message: "You're sending messages too quickly. Please wait a moment." }),
 });
+
+const hourlyLimiter = rateLimit({
+  windowMs: 60 * 60 * 1000,
+  limit: 60,
+  standardHeaders: true,
+  legacyHeaders: false,
+  handler: (_req, res) =>
+    res.status(429).json({ success: false, message: "Hourly message limit reached. Please try again later." }),
+});
+
+const limiter = [minuteLimiter, hourlyLimiter];
 
 const bodySchema = z.object({
   messages: z
