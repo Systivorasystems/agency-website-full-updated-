@@ -72,7 +72,7 @@ export function resetChatRateLimit() {
 }
 
 function clientKey(request: Request): string {
-  const forwarded = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim();
+  const forwarded = request.headers.get("x-forwarded-for")?.split(",").pop()?.trim();
   return forwarded || request.headers.get("x-real-ip") || "unknown";
 }
 
@@ -219,6 +219,16 @@ async function askGemini(
 
 /* ---------- Request handler used by the /api/chat route ---------- */
 
+const GLOBAL_LIMIT = { windowMs: 60 * 60 * 1000, max: 300 };
+const globalHits: number[] = [];
+
+function globalLimited(now = Date.now()): boolean {
+  while (globalHits.length && now - (globalHits[0] ?? now) >= GLOBAL_LIMIT.windowMs) globalHits.shift();
+  if (globalHits.length >= GLOBAL_LIMIT.max) return true;
+  globalHits.push(now);
+  return false;
+}
+
 export async function handleChatRequest(request: Request): Promise<Response> {
   const apiKey = process.env["GEMINI_API_KEY"]?.trim();
   if (!apiKey) return json(503, { message: "The chat assistant isn't available right now." });
@@ -230,6 +240,8 @@ export async function handleChatRequest(request: Request): Promise<Response> {
   const body = await request.json().catch(() => null);
   const parsed = chatRequestSchema.safeParse(body);
   if (!parsed.success) return json(400, { message: "Please send a short message and try again." });
+
+  if (globalLimited()) return json(429, { message: "The assistant is busy right now. Please try again later." });
 
   const result = await askGemini(parsed.data.messages, apiKey);
   return result.ok ? json(200, { reply: result.reply }) : json(result.status, { message: result.message });
