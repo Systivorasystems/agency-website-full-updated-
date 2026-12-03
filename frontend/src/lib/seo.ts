@@ -12,6 +12,8 @@ const HERO_BY_PATH: Record<string, string> = {
   "/technologies": img.technologiesHero,
   "/blog": img.blogHero,
   "/contact": img.contactHero,
+  "/terms": img.homeHero,
+  "/privacy": img.homeHero,
 };
 export const jsonLd = (value: unknown) => JSON.stringify(value).replace(/</g, "\\u003c");
 export function breadcrumbs(items: { name: string; path: string }[]) {

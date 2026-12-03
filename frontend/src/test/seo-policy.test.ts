@@ -53,7 +53,7 @@ describe("Production SEO rules", () => {
   });
   it("excludes private paths and duplicates from the sitemap", () => {
     const xml = buildSitemap([{ slug: "web-development" }, { slug: "web-development" }], [], []);
-    expect(xml.match(/<url>/g)?.length).toBe(9);
+    expect(xml.match(/<url>/g)?.length).toBe(PUBLIC_PATHS.length + 1);
     expect(xml).not.toContain("/admin");
     expect(xml).not.toContain("/auth");
     expect(xml).not.toContain("/reset-password");
