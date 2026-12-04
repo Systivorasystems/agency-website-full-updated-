@@ -9,12 +9,16 @@ const SLIDES = [
 
 // Each slide stays for 4 seconds (the video is cut at 4s, before it ends).
 const SLIDE_MS = 4000;
+// Photo slides start downloading this long after the page has loaded,
+// so they do not compete with the poster/video for the first paint.
+const EXTRA_SLIDES_DELAY_MS = 1500;
 // Mobile focal point per slide (video, photo 1, photo 2); centred on desktop.
 const SLIDE_POS = ["object-[100%_center] md:object-center", "object-[60%_center] md:object-center", "object-[85%_center] md:object-center"];
 
 export function HeroVideo(_props: { className?: string; [key: string]: unknown }) {
   const [active, setActive] = useState(0);
   const [reduceMotion, setReduceMotion] = useState(false);
+  const [loadExtra, setLoadExtra] = useState(false);
   const videoRef = useRef<HTMLVideoElement>(null);
 
   useEffect(() => {
@@ -23,6 +27,20 @@ export function HeroVideo(_props: { className?: string; [key: string]: unknown }
     const onChange = () => setReduceMotion(mq.matches);
     mq.addEventListener("change", onChange);
     return () => mq.removeEventListener("change", onChange);
+  }, []);
+
+  // Load the photo slides only after the page itself has finished loading.
+  useEffect(() => {
+    let timer = 0;
+    const start = () => {
+      timer = window.setTimeout(() => setLoadExtra(true), EXTRA_SLIDES_DELAY_MS);
+    };
+    if (document.readyState === "complete") start();
+    else window.addEventListener("load", start, { once: true });
+    return () => {
+      window.removeEventListener("load", start);
+      window.clearTimeout(timer);
+    };
   }, []);
 
   useEffect(() => {
@@ -61,10 +79,10 @@ export function HeroVideo(_props: { className?: string; [key: string]: unknown }
             poster={s.poster}
             muted
             playsInline
-            preload="auto"
+            preload="metadata"
             autoPlay={!reduceMotion}
           />
-        ) : (
+        ) : loadExtra ? (
           <img
             key={s.src}
             className={fade(active === i, i)}
@@ -72,7 +90,7 @@ export function HeroVideo(_props: { className?: string; [key: string]: unknown }
             alt=""
             decoding="async"
           />
-        ),
+        ) : null,
       )}
       <div className="absolute inset-0 bg-[#050816]/45" />
       <div className="absolute inset-0 bg-gradient-to-r from-[#050816]/70 via-[#050816]/40 to-transparent" />
