@@ -1,4 +1,4 @@
-﻿import { pageHead } from "@/lib/seo";
+import { pageHead } from "@/lib/seo";
 import { useState, type ComponentType } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import { Code2, Globe, LayoutGrid, Palette, Rocket, ShoppingCart, Smile } from "lucide-react";
@@ -94,6 +94,7 @@ function Portfolio() {
             {filters.map((f) => {
               const count = projects.filter((p) => matches(p, f.label)).length;
               const on = active === f.label;
+              if (projects.length > 0 && f.label !== "All Projects" && count === 0) return null;
               return (
                 <button
                   key={f.label}
