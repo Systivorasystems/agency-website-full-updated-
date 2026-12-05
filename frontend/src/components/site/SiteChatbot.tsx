@@ -1,11 +1,11 @@
-﻿import { useEffect, useRef, useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import { RobotButton } from "./RobotButton";
 import { Loader2, MessageCircle, Send, Sparkles, X } from "lucide-react";
 import { sendChatMessages, type ChatMessage } from "@/lib/chat-client";
 
 const welcomeMessage: ChatMessage = {
   role: "assistant",
-  content: "Hi! Iâ€™m Systivoraâ€™s AI assistant. Ask me about our services or how to get started.",
+  content: "Hi! I’m Systivora’s AI assistant. Ask me about our services or how to get started.",
 };
 
 export function SiteChatbot() {
@@ -108,7 +108,7 @@ export function SiteChatbot() {
               <div className="flex justify-start" aria-label="Assistant is replying">
                 <span className="inline-flex items-center gap-2 rounded-2xl rounded-bl-md border border-border bg-card px-3.5 py-2.5 text-xs text-muted-foreground">
                   <Loader2 className="size-3.5 animate-spin" aria-hidden="true" />
-                  Thinkingâ€¦
+                  Thinking…
                 </span>
               </div>
             )}
@@ -132,7 +132,7 @@ export function SiteChatbot() {
                 value={draft}
                 onChange={(event) => setDraft(event.target.value)}
                 maxLength={1200}
-                placeholder="Type your messageâ€¦"
+                placeholder="Type your message…"
                 aria-label="Message the AI assistant"
                 className="min-w-0 flex-1 bg-transparent px-2 py-1 text-sm text-foreground outline-none placeholder:text-muted-foreground"
                 disabled={pending}
@@ -147,7 +147,7 @@ export function SiteChatbot() {
               </button>
             </div>
             <p className="px-2 pt-2 text-[0.65rem] leading-relaxed text-muted-foreground">
-              AI replies may be inaccurate. Messages are sent to Google Gemini; donâ€™t share
+              AI replies may be inaccurate. Messages are sent to Google Gemini; don’t share
               passwords or sensitive information.
             </p>
           </form>
