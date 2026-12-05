@@ -345,7 +345,7 @@ function AboutRow() {
 function ServicesPanel() {
   const services = useServices()
     .filter((s) => s.showOnHome)
-    .slice(0, 8);
+    .slice(0, 10);
   return (
     <section>
       <Reveal className="text-center">
@@ -354,9 +354,9 @@ function ServicesPanel() {
           What We Do <span className="text-gradient">Best</span>
         </h2>
       </Reveal>
-      <ul className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <ul className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-5">
         {services.map((s, i) => (
-          <Reveal as="li" key={s.slug} delay={(i % 4) * 60}>
+          <Reveal as="li" key={s.slug} delay={(i % 5) * 60}>
             <Link
               to="/services/$slug"
               params={{ slug: s.slug }}
