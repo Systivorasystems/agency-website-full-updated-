@@ -133,10 +133,10 @@ function ServicePage() {
           <div className="relative z-10 rounded-[2rem] border border-primary/25 bg-white/[0.04] p-7 backdrop-blur">
             <div className="flex items-center gap-4">
               <ToneIcon icon={s.icon} tone={s.tone} size="lg" />
-              <p className="text-lg font-bold">Included as standard</p>
+              <p className="text-lg font-bold">What to expect</p>
             </div>
             <ul className="mt-5 space-y-3 text-sm">
-              {s.included.slice(0, 4).map((d) => (
+              {["Written proposal with scope, price and dates", "Regular progress updates at every milestone", "30 days of free bug fixes after launch"].map((d) => (
                 <li key={d} className="flex gap-2.5">
                   <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-primary" />
                   <span>{d}</span>
