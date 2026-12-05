@@ -1,4 +1,4 @@
-﻿import { HeroVideo } from "@/components/site/HeroVideo";
+import { HeroVideo } from "@/components/site/HeroVideo";
 import { OfficeScene } from "@/components/site/OfficeScene";
 import { pageHead, SITE_ORIGIN, jsonLd } from "@/lib/seo";
 import type { ComponentType, ReactNode } from "react";
@@ -104,7 +104,7 @@ function useHomeStats(): { value: string; label: string; icon: IconT }[] {
 const faqs = [
   {
     q: "How much does a project cost?",
-    a: "Every project is priced from its scope. After a short conversation we send a written proposal with the price, timeline and what's included â€” before any work starts.",
+    a: "Every project is priced from its scope. After a short conversation we send a written proposal with the price, timeline and what's included — before any work starts.",
   },
   {
     q: "How long does it take?",
@@ -120,7 +120,7 @@ const faqs = [
   },
   {
     q: "What happens after launch?",
-    a: 'Bugs in what we built are fixed free for 30 days after launch, and you can reach us by email or WhatsApp in business hours (Monâ€“Sat, 9â€“6 PKT). Updates, backups, monitoring, content changes and new features are not part of that period; they go on a maintenance plan or are quoted separately. See "What support covers" above.',
+    a: 'Bugs in what we built are fixed free for 30 days after launch, and you can reach us by email or WhatsApp in business hours (Mon–Sat, 9–6 PKT). Updates, backups, monitoring, content changes and new features are not part of that period; they go on a maintenance plan or are quoted separately. See "What support covers" above.',
   },
 ];
 
@@ -227,7 +227,7 @@ function Hero() {
             {testimonials.length > 0 && <ClientAvatars people={testimonials.slice(0, 4)} />}
             <p className="text-sm text-muted-foreground">
               <span className="font-semibold text-foreground">{stats.projects}</span> projects
-              delivered Â· <WhatsAppInline />
+              delivered · <WhatsAppInline />
             </p>
           </div>
         </div>
@@ -313,7 +313,7 @@ function AboutRow() {
         </h2>
         <p className="mt-4 text-muted-foreground">
           Systivora Systems is a remote-first digital agency founded by developers and designers. We
-          help businesses plan, design and build the websites and software they need â€” and we stay
+          help businesses plan, design and build the websites and software they need — and we stay
           on hand after launch.
         </p>
         <Button asChild variant="hero" size="lg" className="mt-6 shine relative overflow-hidden">
@@ -406,7 +406,7 @@ function PortfolioPanel() {
           Our Latest <span className="text-gradient">Work</span>
         </h2>
         <p className="mt-3 text-muted-foreground">
-          Recent websites, stores and apps we built for clients â€” a sample of what our services
+          Recent websites, stores and apps we built for clients — a sample of what our services
           deliver.
         </p>
         <Button asChild variant="hero" size="lg" className="mt-6 shine relative overflow-hidden">
@@ -632,7 +632,7 @@ function TestimonialsRow() {
 
 const supportIncluded = [
   "Free fixes for bugs in the work we delivered, for 30 days after launch",
-  "Help and guidance by email or WhatsApp, Monâ€“Sat 9:00â€“18:00 (PKT)",
+  "Help and guidance by email or WhatsApp, Mon–Sat 9:00–18:00 (PKT)",
   "Help with deployment and handover of the finished project",
 ];
 const supportExtra = [

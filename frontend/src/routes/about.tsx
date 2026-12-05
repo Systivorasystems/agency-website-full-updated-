@@ -221,8 +221,8 @@ function About() {
               Who <span className="text-gradient">We</span> Are
             </h2>
             <p className="mt-4 text-muted-foreground">
-              Systivora Systems is a remote-first digital agency led by its founder and two co-founders. We help
-              businesses plan, design and build websites, online stores and custom software â€” and we
+              Systivora Systems is a remote-first digital agency led by its founder and co-founder. We help
+              businesses plan, design and build websites, online stores and custom software — and we
               stay involved after launch.
             </p>
             <p className="mt-3 text-muted-foreground">
