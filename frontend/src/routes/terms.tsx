@@ -13,7 +13,7 @@ export const Route = createFileRoute("/terms")({
   component: TermsPage,
 });
 
-const EMAIL = "info@systivorasystems.com";
+const EMAIL = "systivorasystems@gmail.com";
 
 const sections: LegalSection[] = [
   {
