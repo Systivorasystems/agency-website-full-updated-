@@ -1,6 +1,6 @@
-// Central image registry: every picture the site shows, imported once.
-import mark from "@/assets/logo/mark-on-dark.png";
-import logoOnDark from "@/assets/logo/logo-on-dark.png";
+﻿// Central image registry: every picture the site shows, imported once.
+import mark from "@/assets/logo/mark-on-dark.webp";
+import logoOnDark from "@/assets/logo/logo-on-dark.webp";
 import logoOnLight from "@/assets/logo/logo-on-light.png";
 import homeHero from "@/assets/home-hero.webp";
 import aboutHero from "@/assets/heroes/about-hero.webp";
