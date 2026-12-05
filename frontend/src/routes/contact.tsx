@@ -273,7 +273,7 @@ function Contact() {
                       <span className="min-w-0">
                         <span className="block text-sm font-semibold">{i.title}</span>
                         <span className="block text-[0.8rem] font-semibold text-cyan [overflow-wrap:anywhere]">
-                          {i.value.replace("@", "@\u200b")}
+                          {i.value}
                         </span>
                         <span className="block text-xs text-muted-foreground">{i.note}</span>
                       </span>

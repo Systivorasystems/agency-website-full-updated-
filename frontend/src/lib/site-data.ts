@@ -58,7 +58,7 @@ export const defaultContact: ContactSettings = {
   /** We are a remote-first agency with no walk-in office; clients are served worldwide. */
   reach: "Worldwide · Remote Agency",
   reachNote: "Serving clients across every time zone",
-  businessHours: "Mon – Sat, 9:00 AM – 6:00 PM",
+  businessHours: "Mon – Sat, 9:00 AM – 6:00 PM (PKT / UTC+5)",
 };
 export const defaultSocial: SocialSettings = {
   linkedin: "https://www.linkedin.com/company/systivora-systems/",
