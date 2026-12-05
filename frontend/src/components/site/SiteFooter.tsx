@@ -32,7 +32,7 @@ const quick = [
   { to: "/services", label: "Services" },
   { to: "/portfolio", label: "Portfolio" },
   { to: "/products", label: "Products" },
-  { to: "/blog", label: "Blog" },
+  // { to: "/blog", label: "Blog" }, // hidden until articles are published
   { to: "/contact", label: "Contact" },
 ] as const;
 
