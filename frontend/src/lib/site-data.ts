@@ -54,7 +54,7 @@ export const brand = { name: "Systivora", suffix: "Systems", tagline: "Innovativ
 export const defaultContact: ContactSettings = {
   phone: "+92 308 2768765",
   whatsapp: "923082768765",
-  email: "systivorasystems@gmail.com",
+  email: "info@systivorasystems.com",
   /** We are a remote-first agency with no walk-in office; clients are served worldwide. */
   reach: "Worldwide · Remote Agency",
   reachNote: "Serving clients across every time zone",
