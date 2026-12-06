@@ -89,7 +89,7 @@ const founders = [
     links: founderLinks(
       "https://github.com/codes0090",
       "https://www.linkedin.com/in/anosha-ansari908",
-      "923170939872",
+      "923082768765",
     ),
   },
   {
