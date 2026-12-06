@@ -12,7 +12,7 @@ const links = [
   { to: "/services", label: "Services" },
   { to: "/portfolio", label: "Portfolio" },
   { to: "/products", label: "Products" },
-  // { to: "/blog", label: "Blog" }, // hidden until articles are published
+  { to: "/blog", label: "Blog" },
   { to: "/contact", label: "Contact" },
 ] as const;
 
