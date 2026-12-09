@@ -100,18 +100,6 @@ const founders = [
     bio: "Mubashir coordinates projects from first brief to final delivery, keeping clients informed and every deadline on track at Systivora Systems.",
     links: founderLinks(null, null, "923702914891"),
   },
-  {
-    name: "Muhammad Umair Nasim",
-    role: "Co-Founder",
-    photo: "/images/founder-umair.webp",
-    tone: "blue" as Tone,
-    bio: "A skilled developer and tech enthusiast, Umair leads the technical direction of Systivora Systems, turning ideas into impactful digital solutions for clients worldwide.",
-    links: founderLinks(
-      "https://github.com/umairnaseem123",
-      "https://www.linkedin.com/in/muhammad-umair-510a16172",
-      "923303838208",
-    ),
-  },
 ];
 
 const journey: { title: string; icon: typeof Rocket }[] = [
@@ -166,7 +154,7 @@ function About() {
               Meet the People <span className="text-gradient">Behind Your Project</span>
             </h2>
           </div>
-          <div className="relative mt-8 grid gap-6 lg:grid-cols-3">
+          <div className="relative mx-auto mt-8 grid max-w-4xl gap-6 lg:grid-cols-2">
             {founders.map((f) => (
               <article
                 key={f.name}
